@@ -1,0 +1,969 @@
+﻿/* ─── ЗМІННІ ТА БАЗОВІ НАЛАШТУВАННЯ ─── */
+:root {
+    --canvas: #f5f0e8;
+    --canvas2: #ede8de;
+    --linen: #ece5d8;
+    --lavender: #c9b8d8;
+    --lavender2: #b8a5cc;
+    --lavender-dim: rgba(201,184,216,0.18);
+    --pistachio: #b8d4b0;
+    --pistachio2: #a2c498;
+    --neon-lime: #c8f23a;
+    --neon-glow: rgba(200,242,58,0.4);
+    --terracotta: #c97b55;
+    --ink: #1c1a17;
+    --ink-muted: #545048;
+    --ink-dim: rgba(28,26,23,0.07);
+    --radius-sm: 6px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --font-serif: 'Fraunces', serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-sans: 'Unbounded', sans-serif;
+    --transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    cursor: none; /* Кастомний курсор */
+}
+
+/* ─── КАСТОМНИЙ КУРСОР ─── */
+.cursor {
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.cursor-dot {
+    width: 4px;
+    height: 4px;
+    background-color: var(--terracotta);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+body:active .cursor {
+    width: 16px;
+    height: 16px;
+    background-color: rgba(28,26,23,0.1);
+}
+
+/* ─── ІНДЕРФЕЙСНІ СТАТУСИ (TOAST, BADGE) ─── */
+.api-badge {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 100;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.api-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #888;
+}
+
+    .api-dot.online {
+        background: var(--neon-lime);
+        box-shadow: 0 0 8px var(--neon-lime);
+    }
+
+    .api-dot.offline {
+        background: #ff4a4a;
+    }
+
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1000;
+    max-width: 320px;
+}
+
+    .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+/* ─── НАВІГАЦІЯ ─── */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1.5px solid var(--ink-dim);
+    position: sticky;
+    top: 0;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 90;
+}
+
+.nav-logo {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+    .nav-logo .mascot {
+        font-size: 0.9rem;
+        background: var(--lavender);
+        padding: 0.2rem 0.4rem;
+        border-radius: var(--radius-sm);
+    }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--ink-muted);
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+        .nav-links a:hover {
+            color: var(--ink);
+            text-shadow: 0 0 1px var(--ink);
+        }
+
+.nav-cta {
+    background: var(--ink);
+    color: var(--canvas);
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    cursor: none;
+    transition: var(--transition);
+}
+
+    .nav-cta:hover {
+        background: var(--terracotta);
+        transform: translateY(-2px);
+    }
+
+/* ─── HERO СЕКЦІЯ ─── */
+.hero {
+    display: grid;
+    grid-template-cols: 1.2fr 0.8fr;
+    min-height: calc(85vh - 70px);
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.hero-left {
+    padding: 4rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1.5px solid var(--ink);
+    position: relative;
+}
+
+.hero-greeting {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.hero-title {
+    font-family: var(--font-sans);
+    font-size: 3.8rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+    .hero-title .script {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 300;
+        color: var(--terracotta);
+    }
+
+.hero-kaomoji {
+    position: absolute;
+    right: 2rem;
+    top: 3rem;
+    font-size: 4rem;
+    opacity: 0.06;
+    font-family: var(--font-sans);
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.btn-primary {
+    background: var(--neon-lime);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 1.1rem 2.2rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 0 var(--ink), 0 12px 24px var(--neon-glow);
+    transition: var(--transition);
+    border: 1.5px solid var(--ink);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 0 var(--ink), 0 16px 30px var(--neon-glow);
+    }
+
+.btn-ghost {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1.5px dashed var(--ink-muted);
+    padding-bottom: 0.2rem;
+    transition: var(--transition);
+}
+
+    .btn-ghost:hover {
+        color: var(--terracotta);
+        border-color: var(--terracotta);
+    }
+
+.hero-deco-text {
+    margin-top: 5rem;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    opacity: 0.5;
+}
+
+.hero-right {
+    background: var(--linen);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 3rem;
+}
+
+/* Анімація левітації для іконок */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+.float-deco {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+}
+
+.float-cactus {
+    top: 15%;
+    left: 15%;
+}
+
+.float-boots {
+    bottom: 20%;
+    right: 15%;
+    animation-delay: -3s;
+}
+
+.mascot-large {
+    text-align: center;
+}
+
+.mascot-face {
+    font-family: var(--font-sans);
+    font-size: 5rem;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+}
+
+.mascot-caption {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+}
+
+/* ─── РУХОМИЙ РЯДОК ─── */
+.marquee-wrap {
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.marquee-track {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+}
+
+.marquee-item {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-right: 3rem;
+}
+
+.marquee-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--neon-lime);
+    border-radius: 50%;
+    margin-left: 3rem;
+    vertical-align: middle;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* ─── СЕКЦІЯ ПРО НАС ─── */
+.about {
+    display: grid;
+    grid-template-cols: 1.1fr 0.9fr;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.about-left {
+    padding: 6rem 4rem;
+    border-right: 1.5px solid var(--ink);
+}
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--lavender-dim);
+    border: 1px solid var(--lavender2);
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+    color: var(--lavender2);
+    margin-bottom: 1.5rem;
+}
+
+.about-heading {
+    font-family: var(--font-sans);
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+}
+
+    .about-heading em {
+        font-family: var(--font-serif);
+        font-weight: 300;
+        color: var(--terracotta);
+    }
+
+.about-body p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    margin-bottom: 1.2rem;
+}
+
+.about-right {
+    background: var(--canvas2);
+    padding: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-card {
+    background: var(--canvas);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: 8px 8px 0 rgba(28,26,23,0.04);
+    width: 100%;
+    max-width: 440px;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-cols: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-family: var(--font-sans);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--ink);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
+}
+
+.about-quote {
+    border-top: 1px dashed var(--ink-dim);
+    padding-top: 1.5rem;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    text-align: center;
+}
+
+/* ─── СЕКЦІЯ ФЛЕШІВ (ПОРТФОЛІО) ─── */
+.portfolio {
+    padding: 6rem 4rem;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.portfolio-header {
+    margin-bottom: 3.5rem;
+}
+
+.portfolio-title {
+    font-family: var(--font-sans);
+    font-size: 2.6rem;
+    font-weight: 700;
+}
+
+.portfolio-subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--terracotta);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-cols: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.flash-card {
+    background: var(--canvas2);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+    .flash-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(28,26,23,0.06);
+    }
+
+.flash-img-wrap {
+    width: 100%;
+    height: 280px;
+    background: #e3ded5;
+    border-bottom: 1.5px solid var(--ink);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flash-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flash-placeholder {
+    font-size: 3rem;
+    opacity: 0.4;
+}
+
+.flash-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+}
+
+.flash-info {
+    padding: 1.5rem;
+}
+
+.flash-name {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.flash-desc {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+.flash-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    border-top: 1px solid var(--ink-dim);
+    padding-top: 0.8rem;
+    color: var(--ink-muted);
+}
+
+/* ─── СЕКЦІЯ МАЙСТРІВ ─── */
+.masters {
+    padding: 6rem 4rem;
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--linen);
+}
+
+.masters-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+}
+
+.masters-heading {
+    font-family: var(--font-sans);
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+}
+
+.masters-sub {
+    color: var(--ink-muted);
+}
+
+.masters-grid {
+    display: grid;
+    grid-template-cols: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.master-card {
+    background: var(--canvas);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    transition: var(--transition);
+}
+
+    .master-card:hover {
+        transform: scale(1.02);
+    }
+
+.master-avatar-wrap {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    margin: 0 auto 1.5rem;
+    overflow: hidden;
+    background: var(--canvas2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.master-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.master-avatar-placeholder {
+    font-family: var(--font-sans);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--lavender2);
+}
+
+.master-name {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.master-exp {
+    font-size: 0.8rem;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+}
+
+.master-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.master-tag {
+    background: var(--canvas2);
+    border: 1px solid var(--ink-dim);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+}
+
+/* ─── СЕКЦІЯ ЗАПИСУ (ФОРМА) ─── */
+.booking {
+    padding: 6rem 4rem;
+    background: var(--canvas);
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.booking-inner {
+    display: grid;
+    grid-template-cols: 0.9fr 1.1fr;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 12px 12px 0 var(--ink-dim);
+}
+
+.booking-left {
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.booking-label {
+    color: var(--neon-lime);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+}
+
+.booking-heading {
+    font-family: var(--font-sans);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+}
+
+    .booking-heading em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 300;
+        color: var(--lavender);
+    }
+
+.booking-contact {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.booking-form {
+    background: var(--canvas2);
+    padding: 4rem;
+    position: relative;
+}
+
+.form-row {
+    display: grid;
+    grid-template-cols: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--canvas);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: var(--transition);
+}
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+        background: #ffffff;
+        border-color: var(--terracotta);
+        box-shadow: 4px 4px 0 rgba(201,123,85,0.15);
+    }
+
+.form-textarea {
+    height: 100px;
+    resize: none;
+}
+
+.btn-submit {
+    width: 100%;
+    background: var(--ink);
+    color: var(--canvas);
+    border: none;
+    padding: 1.1rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: none;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+    .btn-submit:hover {
+        background: var(--terracotta);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(201,123,85,0.2);
+    }
+
+.form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+    .form-success.show {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+
+.big-emoji {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ─── ФУТЕР ─── */
+footer {
+    padding: 3rem 4rem;
+    background: var(--canvas2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    border-top: 1.5px solid var(--ink-dim);
+}
+
+.footer-logo {
+    font-family: var(--font-sans);
+    font-weight: 900;
+}
+
+    .footer-logo span {
+        font-weight: 400;
+        opacity: 0.5;
+    }
+
+/* ─── СЛУЖБОВІ КЛАСИ ─── */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--ink-muted);
+    font-style: italic;
+}
+
+    .empty-state .em {
+        display: block;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-style: normal;
+    }
+
+.reveal {
+    opacity: 1;
+}
+/* Для простоти прибрали складний ScrollReveal */
+/* ─── СТИЛІ МОДАЛЬНИХ ВІКОН ДЛЯ АДМІНКИ ТА МАЙСТРА ─── */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(28, 26, 23, 0.4); /* Напівпрозорий фон */
+    backdrop-filter: blur(8px); /* Розмиття заднього плану */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+    /* Коли додається клас .open, модалка плавно з'являється */
+    .modal-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+.modal-box {
+    background: var(--canvas);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 12px 12px 0 var(--ink-dim);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.open .modal-box {
+    transform: translateY(0);
+}
+
+.modal-box-title {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+/* Форма всередині модалок */
+.crud-input, .crud-select, .crud-textarea {
+    width: 100%;
+    background: var(--canvas2);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 1.2rem;
+    display: block;
+}
+
+.form-label-dark {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.4rem;
+}

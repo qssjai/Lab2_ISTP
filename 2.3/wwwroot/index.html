@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strich (ง ґ_ґ) — Тату Корнер</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=DM+Mono:wght@300;400;500&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="api-badge" id="apiBadge"><div class="api-dot" id="apiDot"></div><span id="apiText">API…</span></div>
+    <div class="toast" id="toast"></div>
+
+    <nav>
+        <a href="#" class="nav-logo"><span class="mascot">(ง ґ_ґ)</span>STRICH</a>
+        <ul class="nav-links">
+            <li><a href="#about">Про нас</a></li>
+            <li><a href="#portfolio">Флеші</a></li>
+            <li><a href="#masters">Майстри</a></li>
+            <li><a href="#booking">Запис</a></li>
+           </ul>
+        <div class="nav-buttons">
+            <button class="nav-cta" onclick="document.querySelector('#booking').scrollIntoView({behavior:'smooth'})">Yeehaw (•◡•) ✦</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-greeting">Howdy! ( 🥣ᐛ ) &nbsp;Tokyo-Hutir</div>
+            <h1 class="hero-title">Твій головний <span class="script">штрих</span></h1>
+            <span class="hero-kaomoji">(ง ґ_ґ)</span>
+            <p class="hero-desc">Тату-корнер у серці фотопростору Tokyo-Hutir. Кожне татуювання — делікатний штрих на шкірі-полотні. Грайливо. Серйозно. По-нашому.</p>
+            <div class="hero-actions">
+                <a href="#booking" class="btn-primary">Записатись на сеанс ✦</a>
+                <a href="#portfolio" class="btn-ghost">Переглянути флеші</a>
+            </div>
+            <div class="hero-deco-text">Tokyo-Hutir Creative Space ✦ Kyiv</div>
+        </div>
+        <div class="hero-right">
+            <div class="float-deco float-cactus">
+                <svg width="80" height="120" viewBox="0 0 80 120" fill="none"><rect x="32" y="20" width="16" height="70" rx="8" fill="#b8d4b0" stroke="#a2c498" stroke-width="1.5" /><rect x="8" y="45" width="24" height="12" rx="6" fill="#b8d4b0" stroke="#a2c498" stroke-width="1.5" /><rect x="32" y="45" width="24" height="12" rx="6" fill="#b8d4b0" stroke="#a2c498" stroke-width="1.5" /><ellipse cx="40" cy="95" rx="28" ry="7" fill="#c97b55" opacity="0.3" /><rect x="28" y="90" width="24" height="16" rx="4" fill="#c97b55" opacity="0.4" /></svg>
+            </div>
+            <div class="float-deco float-boots">
+                <svg width="70" height="60" viewBox="0 0 70 60" fill="none"><path d="M10 50 L10 20 Q10 10 20 10 L30 10 L30 30 L55 30 Q62 30 62 38 L62 50 Z" fill="#c9b8d8" stroke="#b8a5cc" stroke-width="1.5" /><line x1="10" y1="50" x2="62" y2="50" stroke="#b8a5cc" stroke-width="2" /></svg>
+            </div>
+            <div class="mascot-large">
+                <span class="mascot-face">(ง ґ_ґ)</span>
+                <span class="mascot-caption">Hutir mood ✦ насуплені обличчя,<br>добрі серця 🌾</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-wrap">
+        <div class="marquee-track" id="marquee">
+            <span class="marquee-item">Strich Tattoo Corner <span class="marquee-dot"></span></span>
+            <span class="marquee-item">Tokyo-Hutir <span class="marquee-dot"></span></span>
+            <span class="marquee-item">Yeehaw (•◡•) <span class="marquee-dot"></span></span>
+            <span class="marquee-item">Ніжний. Грайливий. Твій. <span class="marquee-dot"></span></span>
+            <span class="marquee-item">Strich Tattoo Corner <span class="marquee-dot"></span></span>
+            <span class="marquee-item">Tokyo-Hutir <span class="marquee-dot"></span></span>
+            <span class="marquee-item">Yeehaw (•◡•) <span class="marquee-dot"></span></span>
+            <span class="marquee-item">Ніжний. Грайливий. Твій. <span class="marquee-dot"></span></span>
+        </div>
+    </div>
+
+    <section class="about" id="about">
+        <div class="about-left reveal">
+            <div class="section-label">Про нас</div>
+            <h2 class="about-heading">Де <em>японський привіт</em><br>зустрічає хутір</h2>
+            <div class="about-body">
+                <p><strong>Strich</strong> — це тату-корнер всередині креативного photo-space <strong>Tokyo-Hutir</strong>. Ми живемо між двома світами: азійський поп-арт і слов'янський затишок, неон і льон.</p>
+                <p>Кожне татуювання — це <strong>штрих</strong>.</p>
+                <p>Делікатний, медитативний. Тільки лінія, тільки ти.</p>
+            </div>
+        </div>
+        <div class="about-right reveal reveal-delay-2">
+            <div class="about-card">
+                <div class="about-stats">
+                    <div class="stat-item"><span class="stat-num" id="statClients">—</span><span class="stat-label">Клієнтів</span></div>
+                    <div class="stat-item"><span class="stat-num" id="statSessions">—</span><span class="stat-label">Сеансів</span></div>
+                    <div class="stat-item"><span class="stat-num" id="statMasters">—</span><span class="stat-label">Майстрів</span></div>
+                    <div class="stat-item"><span class="stat-num" id="statSketches">—</span><span class="stat-label">Флешів</span></div>
+                </div>
+                <div class="about-quote">"Hutir mood: насуплені обличчя, добрі серця. 🌾✨"</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-header reveal">
+            <div>
+                <div class="section-label">Флеші та роботи</div>
+                <h2 class="portfolio-title">Маленькі <span class="portfolio-subtitle">серйозні штрихи</span></h2>
+            </div>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid">
+            <div class="empty-state" style="grid-column:1/-1"><span class="em">🌵</span>Флеші завантажуються…</div>
+        </div>
+    </section>
+
+    <section class="masters" id="masters">
+        <div class="masters-intro reveal">
+            <div class="section-label" style="justify-content:center;max-width:200px;margin:0 auto 1.2rem;">Команда</div>
+            <h2 class="masters-heading">Майстри (ง ґ_ґ)</h2>
+            <p class="masters-sub">Кожен артист — свій стиль, свій штрих</p>
+        </div>
+        <div class="masters-grid" id="mastersGrid">
+            <div class="empty-state" style="grid-column:1/-1"><span class="em">🌾</span>Завантажуємо команду…</div>
+        </div>
+    </section>
+
+    <section class="booking" id="booking">
+        <div class="booking-inner">
+            <div class="booking-left reveal">
+                <div class="booking-label">Запис на сеанс</div>
+                <h2 class="booking-heading">Готовий до свого <em>штриху?</em></h2>
+                <div class="booking-contact">
+                    <div class="contact-item">📍 &nbsp; Tokyo-Hutir, Київ</div>
+                    <div class="contact-item">📸 &nbsp; @strich.tattoo</div>
+                </div>
+            </div>
+            <div class="booking-form reveal reveal-delay-2">
+                <div id="formWrap">
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label">Ім'я *</label><input class="form-input" id="bName" type="text" placeholder="Твоє ім'я" /></div>
+                        <div class="form-group"><label class="form-label">Телефон *</label><input class="form-input" id="bPhone" type="tel" placeholder="+380 …" /></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Майстер</label><select class="form-select" id="bMaster"><option value="">Порадьте самі</option></select></div>
+                    <div class="form-group"><label class="form-label">Ескіз</label><select class="form-select" id="bSketch"><option value="">З флешу або кастом</option></select></div>
+
+                    <div class="form-group">
+                        <label class="form-label">🌿 Зручна дата та час сеансу *</label>
+                        <input class="form-input" id="bDateTime" type="datetime-local" required />
+                    </div>
+
+                    <div class="form-group"><label class="form-label">Побажання</label><textarea class="form-textarea" id="bNote" placeholder="Розкажи про ідею…"></textarea></div>
+                    <button class="btn-submit" id="btnSubmit" onclick="submitBooking()">Yeehaw, записуюсь! ✦</button>
+                    
+                    <div class="form-success" id="formSuccess">
+                        <span class="big-emoji">🌾</span>
+                        <p>Howdy! ( 🥣ᐛ )<br>Ми отримали твій запит і незабаром напишемо!</p>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Strich <span>(ง ґ_ґ)</span></div>
+        <div class="footer-copy">© 2026 Strich Tattoo Corner · Tokyo-Hutir · Kyiv</div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

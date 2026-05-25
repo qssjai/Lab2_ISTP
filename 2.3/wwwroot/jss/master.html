@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strich Artist (ง ґ_ґ) — Кабінет Майстра</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=DM+Mono:wght@300;400;500&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <style>
+        .master-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1.5rem;
+            border-bottom: 1.5px solid var(--ink);
+            margin-bottom: 2rem;
+        }
+
+        .master-select-wrap {
+            margin-bottom: 2rem;
+            background: var(--canvas2);
+            padding: 1.5rem;
+            border: 1.5px solid var(--ink);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 4px 4px 0 var(--ink-dim);
+        }
+
+        .table-wrap {
+            background: var(--canvas2);
+            border: 1.5px solid var(--ink);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 4px 4px 0 var(--ink-dim);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead tr {
+            background: var(--ink);
+            color: var(--canvas);
+        }
+
+        th {
+            padding: 1.2rem 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--ink-dim);
+            color: var(--ink);
+            vertical-align: middle;
+        }
+
+        .btn-sm {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--ink);
+            background: var(--canvas);
+            cursor: none;
+            font-family: var(--font-mono);
+            transition: var(--transition);
+        }
+
+            .btn-sm:hover {
+                background: var(--ink);
+                color: var(--canvas);
+            }
+
+        .btn-gap {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .grid-half {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .sketch-card-mini {
+            background: var(--canvas2);
+            border: 1.5px solid var(--ink);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+            .sketch-card-mini img {
+                width: 60px;
+                height: 60px;
+                object-fit: cover;
+                border-radius: var(--radius-sm);
+                border: 1px solid var(--ink);
+            }
+
+        .file-upload-box {
+            border: 2px dashed var(--ink-muted);
+            padding: 1.2rem;
+            text-align: center;
+            border-radius: var(--radius-md);
+            margin-top: 0.5rem;
+            background: var(--canvas);
+            position: relative;
+        }
+
+            .file-upload-box input[type="file"] {
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                width: 100%;
+                height: 100%;
+                cursor: none;
+            }
+    </style>
+</head>
+<body class="reveal" style="padding: 2rem 4rem;">
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="toast" id="toast"></div>
+
+    <div class="master-panel-header">
+        <div style="font-family: var(--font-sans); font-size: 1.4rem; font-weight: 900;">
+            🌿 Workspace — Кабінет Майстра
+        </div>
+        <a href="/index.html" class="nav-cta" style="text-decoration: none;">← На головну</a>
+    </div>
+
+    <div class="master-select-wrap">
+        <label class="form-label" style="margin-bottom: 0;">Увійти як майстер:</label>
+        <select class="form-select" id="current-master-select" onchange="onMasterChanged()" style="width: auto; max-width: 300px; padding: 0.5rem 1rem;">
+        </select>
+    </div>
+
+    <div class="grid-half">
+
+        <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 1.5rem;">📅 Мій графік сеансів</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Час сеансу</th>
+                            <th>Клієнт</th>
+                            <th>Статус</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="t-master-sessions">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="font-family: var(--font-serif); font-size: 1.4rem;">🎨 Мої флеш-ескізи</h3>
+                <button class="nav-cta" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="openAddSketchModal()">+ Новий флеш</button>
+            </div>
+            <div id="master-sketches-list">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="rescheduleModal">
+        <div class="modal-box" style="max-width: 380px;">
+            <button class="nav-cta" style="position: absolute; top: 1rem; right: 1rem; padding: 0.4rem 0.8rem;" onclick="closeMasterModal('rescheduleModal')">✕</button>
+            <div class="modal-box-title" style="font-size: 1.2rem;">Змінити час сеансу</div>
+            <input type="hidden" id="reschedule-session-id" />
+
+            <label class="form-label-dark">Оберіть нову дату та час *</label>
+            <input type="datetime-local" class="crud-input" id="reschedule-new-time" />
+            <small style="color: var(--ink-muted); display:block; margin-top:0.5rem;">Зверніть увагу: інтервал між сеансами має бути не менше 2 годин.</small>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end;">
+                <button class="btn-sm" onclick="closeMasterModal('rescheduleModal')">Скасувати</button>
+                <button class="btn-submit" style="width: auto; margin-top: 0; padding: 0.7rem 2rem;" onclick="saveReschedule()">Перенести сеанс</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="addSketchModal">
+        <div class="modal-box">
+            <button class="nav-cta" style="position: absolute; top: 1rem; right: 1rem; padding: 0.4rem 0.8rem;" onclick="closeMasterModal('addSketchModal')">✕</button>
+            <div class="modal-box-title">Завантажити новий флеш-ескіз</div>
+
+            <label class="form-label-dark">Назва малюнка *</label>
+            <input type="text" id="skName" class="crud-input" placeholder="Напр.: Маленький Самурай">
+
+            <label class="form-label-dark">Опис концепції</label>
+            <textarea id="skDesc" class="crud-textarea" placeholder="Розкажіть деталі про цей ескіз..."></textarea>
+
+            <label class="form-label-dark">Стиль виконання *</label>
+            <select id="skStyle" class="crud-select">
+            </select>
+
+            <label class="form-label-dark">Зображення флеша *</label>
+            <div class="file-upload-box">
+                <span>🌿 Оберіть файл зображення ескізу</span>
+                <input type="file" id="skFile" accept="image/*">
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end;">
+                <button class="btn-sm" onclick="closeMasterModal('addSketchModal')">Скасувати</button>
+                <button class="btn-submit" style="width: auto; margin-top: 0; padding: 0.7rem 2rem;" onclick="saveNewMasterSketch()">Надіслати на модерацію</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/master.js"></script>
+</body>
+</html>

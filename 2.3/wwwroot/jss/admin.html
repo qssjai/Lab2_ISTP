@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strich Backstage (ง ґ_ґ) — Панель Адміна</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=DM+Mono:wght@300;400;500&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        .backstage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1.5rem;
+            border-bottom: 1.5px solid var(--ink);
+            margin-bottom: 2rem;
+        }
+
+        .backstage-title {
+            font-family: var(--font-sans);
+            font-size: 1.4rem;
+            font-weight: 900;
+        }
+
+        .backstage-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1.5px solid var(--ink-dim);
+            padding-bottom: 0.5rem;
+        }
+
+        .backstage-tab {
+            background: none;
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            padding: 0.6rem 1.2rem;
+            cursor: none;
+            transition: var(--transition);
+            position: relative;
+        }
+
+            .backstage-tab.active {
+                color: var(--ink);
+                font-weight: 700;
+            }
+
+                .backstage-tab.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -0.6rem;
+                    left: 0;
+                    right: 0;
+                    height: 3px;
+                    background: var(--terracotta);
+                }
+
+        .backstage-content {
+            display: none;
+        }
+
+            .backstage-content.active {
+                display: block;
+            }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrap {
+            background: var(--canvas2);
+            border: 1.5px solid var(--ink);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 4px 4px 0 var(--ink-dim);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead tr {
+            background: var(--ink);
+            color: var(--canvas);
+        }
+
+        th {
+            padding: 1.2rem 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--ink-dim);
+            color: var(--ink);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: rgba(28,26,23,0.02);
+        }
+
+        .thumb-cell img {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            border: 1.5px solid var(--ink);
+        }
+
+        .thumb-cell .no-img {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-sm);
+            background: var(--canvas);
+            border: 1px dashed var(--ink-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .btn-sm {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--ink);
+            background: var(--canvas);
+            cursor: none;
+            font-family: var(--font-mono);
+            transition: var(--transition);
+        }
+
+            .btn-sm:hover {
+                background: var(--ink);
+                color: var(--canvas);
+            }
+
+        .btn-delete {
+            color: var(--terracotta);
+            border-color: var(--terracotta);
+        }
+
+            .btn-delete:hover {
+                background: var(--terracotta);
+                color: var(--canvas);
+            }
+
+        .btn-approve {
+            color: #2d6a4f;
+            border-color: #2d6a4f;
+        }
+
+            .btn-approve:hover {
+                background: #2d6a4f;
+                color: var(--canvas);
+            }
+
+        .btn-gap {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .file-upload-box {
+            border: 2px dashed var(--ink-muted);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: var(--radius-md);
+            margin-top: 0.5rem;
+            background: var(--canvas2);
+            position: relative;
+        }
+
+            .file-upload-box input[type="file"] {
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                width: 100%;
+                height: 100%;
+                cursor: none;
+            }
+    </style>
+</head>
+<body class="reveal" style="padding: 2rem 4rem;">
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="toast" id="toast"></div>
+
+    <div class="backstage-header">
+        <div class="backstage-title">(ง ґ_ґ) Backstage — Studio Management</div>
+        <a href="/index.html" class="nav-cta" style="text-decoration: none;">← На головну сторінку</a>
+    </div>
+
+    <div class="backstage-tabs">
+        <button class="backstage-tab active" onclick="switchAdminTab(this, 'sessions')">📅 Журнал сеансів</button>
+        <button class="backstage-tab" onclick="switchAdminTab(this, 'masters')">🎨 Майстри</button>
+        <button class="backstage-tab" onclick="switchAdminTab(this, 'styles')">🖋 Стилі тату</button>
+        <button class="backstage-tab" onclick="switchAdminTab(this, 'sketches')">🌿 Модерація ескізів</button>
+    </div>
+
+    <div class="backstage-content active" id="tab-sessions">
+        <div class="action-bar">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Всі записи клієнтів</h3>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Опис / Побажання</th>
+                        <th>Клієнт (Телефон)</th>
+                        <th>Обраний майстер</th>
+                        <th>Дата сеансу</th>
+                        <th>Статус</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="t-sessions"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="backstage-content" id="tab-masters">
+        <div class="action-bar">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Команда тату-артистів</h3>
+            <button class="nav-cta" onclick="openCreateMasterModal()">+ Додати майстра</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Фото</th>
+                        <th>Ім'я майстра</th>
+                        <th>Телефон</th>
+                        <th>Стилі роботи</th>
+                        <th>Досвід</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="t-masters"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="backstage-content" id="tab-styles">
+        <div class="action-bar">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Концептуальні стилі</h3>
+            <button class="nav-cta" onclick="openModal('crudModal')">+ Створити стиль</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Назва напрямку</th>
+                        <th>Опис концепту</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="t-styles"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="backstage-content" id="tab-sketches">
+        <div class="action-bar">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Флеш-каталог ескізів</h3>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Зображення</th>
+                        <th>Назва флеша</th>
+                        <th>Автор (Майстер)</th>
+                        <th>Статус</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="t-sketches"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="masterModal">
+        <div class="modal-box">
+            <button class="nav-cta" style="position: absolute; top: 1rem; right: 1rem; padding: 0.4rem 0.8rem;" onclick="closeModal('masterModal')">✕</button>
+            <div class="modal-box-title" id="masterModalTitle">Додати нового майстра</div>
+
+            <label class="form-label-dark">ПІБ Майстра *</label>
+            <input type="text" id="mName" class="crud-input" placeholder="Ім'я майстра" />
+
+            <label class="form-label-dark">Номер телефону *</label>
+            <input type="text" id="mPhone" class="crud-input" placeholder="+380..." />
+
+            <label class="form-label-dark">Досвід роботи (років) *</label>
+            <input type="number" id="mExp" class="crud-input" min="0" value="1" />
+
+            <label class="form-label-dark">Професійні напрямки (мультиселект: затисніть Ctrl)</label>
+            <select id="mStyles" class="crud-select" multiple style="height: 90px;"></select>
+
+            <label class="form-label-dark">Фотографія портфоліо</label>
+            <div class="file-upload-box">
+                <span>🖼 Натисніть для вибору файлу картини</span>
+                <input type="file" id="mFile" accept="image/*" />
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end;">
+                <button class="btn-sm" onclick="closeModal('masterModal')">Скасувати</button>
+                <button class="btn-submit" style="width: auto; margin-top: 0; padding: 0.7rem 2rem;" onclick="saveMaster()">Зберегти дані</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="crudModal">
+        <div class="modal-box">
+            <button class="nav-cta" style="position: absolute; top: 1rem; right: 1rem; padding: 0.4rem 0.8rem;" onclick="closeModal('crudModal')">✕</button>
+            <div class="modal-box-title" id="modalTitle">Новий стиль тату</div>
+            <div id="modalFormFields">
+                <label class="form-label-dark">Назва напрямку *</label>
+                <input type="text" id="sName" class="crud-input" placeholder="Wabi-sabi" />
+                <label class="form-label-dark">Опис концепту *</label>
+                <textarea id="sDesc" class="crud-textarea" placeholder="Короткий опис напрямку..."></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end;">
+                <button class="btn-sm" onclick="closeModal('crudModal')">Скасувати</button>
+                <button class="btn-submit" style="width: auto; margin-top: 0; padding: 0.7rem 2rem;" id="btnSaveCrud" onclick="saveStyle()">Зберегти стиль</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="statusModal">
+        <div class="modal-box" style="max-width: 380px;">
+            <button class="nav-cta" style="position: absolute; top: 1rem; right: 1rem; padding: 0.4rem 0.8rem;" onclick="closeAdminModal('statusModal')">✕</button>
+            <div class="modal-box-title" style="font-size: 1.2rem;">Керування статусом запису</div>
+            <input type="hidden" id="status-session-id" />
+
+            <label class="form-label-dark">Поточний етап сеансу</label>
+            <input type="text" class="crud-input" id="status-current" readonly style="opacity: 0.6; background: var(--canvas2);" />
+
+            <label class="form-label-dark" style="margin-top: 1rem;">Перевести на наступний етап</label>
+            <select class="crud-select" id="status-new"></select>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end;">
+                <button class="btn-sm" onclick="closeAdminModal('statusModal')">Скасувати</button>
+                <button class="btn-submit" style="width: auto; margin-top: 0; padding: 0.7rem 2rem;" onclick="saveSessionStatus()">Оновити статус</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
